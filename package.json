@@ -1,6 +1,6 @@
 {
   "name": "@swizzyweb/express-unuse",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Express wrapper package adding unuse functionality for SwizzyWeb.",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -18,7 +18,7 @@
     "Unuse"
   ],
   "author": "Jason Gallagher",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "dependencies": {
     "express": "^5.2.1"
   },
