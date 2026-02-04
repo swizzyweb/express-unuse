@@ -1,12 +1,14 @@
+// @deno-types="npm:@types/express@5"
 import {
   type Application,
-  Router,
   type Request,
   type Response,
   type NextFunction,
 } from "express";
+// @deno-types="npm:@types/express@5"
+import * as express from "express";
 
-export function unuseRouter(app: Application, router: Router) {
+export function unuseRouter(app: Application, router: express.Router) {
   let index = 0;
 
   for (const stack of app.router?.stack) {
@@ -19,7 +21,7 @@ export function unuseRouter(app: Application, router: Router) {
   }
 }
 export function unuseController(
-  router: Router,
+  router: express.Router,
   controller: { path: string; method: string },
 ) {
   let outterIndex = 0;
@@ -27,7 +29,11 @@ export function unuseController(
 
   for (const outterStack of routerStack) {
     const { route } = outterStack;
-    const { path, stack: controllerStack } = route!;
+    const { path, stack: controllerStack } = route ?? { path: undefined };
+
+    if (!path || !controllerStack) {
+      continue;
+    }
 
     for (const innerStack of controllerStack) {
       let index = 0;
@@ -46,7 +52,7 @@ export function unuseController(
 }
 
 export function unuseMiddleware(
-  appOrRouter: Application | Router,
+  appOrRouter: Application | express.Router,
   middleware: (req: Request, res: Response, next: NextFunction) => void,
 ) {
   if ((appOrRouter as Application).router) {
@@ -61,8 +67,8 @@ export function unuseMiddleware(
       }
       index++;
     }
-  } else if ((appOrRouter as Router).stack) {
-    const router = appOrRouter as Router;
+  } else if ((appOrRouter as express.Router).stack) {
+    const router = appOrRouter as express.Router;
     let index = 0;
     for (const stack of router.stack) {
       const { handle } = stack;

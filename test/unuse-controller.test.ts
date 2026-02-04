@@ -37,7 +37,41 @@ test("Test unuse 4 controllers on 1 router", () => {
   });
   expect(router.stack.length).toBe(0);
 });
+test("Test unuse 4 controllers on 1 router", () => {
+  const router = Router();
+  const constoller = function handle(req: Request, res: Response) {
+    console.log("get");
+  };
+  router.get("/getController", constoller);
 
+  router.post("postController/", (req: Request, res: Response) => {
+    console.log("post");
+  });
+
+  router.put("/putController/", (req: Request, res: Response) => {
+    console.log("put");
+  });
+
+  router.patch("patchController", (req: Request, res: Response) => {
+    console.log("patch");
+  });
+
+  expect(router.stack.length).toBe(4);
+  unuseController(router, { path: "/getController", method: "get" });
+  expect(router.stack.length).toBe(3);
+
+  unuseController(router, { path: "postController/", method: "post" });
+  expect(router.stack.length).toBe(2);
+
+  unuseController(router, { path: "/putController/", method: "put" });
+  expect(router.stack.length).toBe(1);
+
+  unuseController(router, {
+    path: "patchController",
+    method: "patch",
+  });
+  expect(router.stack.length).toBe(0);
+});
 /*
 test("Test unuse 4 controllers on 1 router", () => {
   const router = Router();
