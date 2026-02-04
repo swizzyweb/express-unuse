@@ -1,24 +1,34 @@
 {
-  "name": "@swizzyweb/express-unuse",
+  "name": "express-unuse",
   "version": "1.0.2",
   "description": "Express wrapper package adding unuse functionality for SwizzyWeb.",
-  "main": "dist/index.js",
-  "module": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "keywords": [
+    "SwizzyWeb",
+    "Express",
+    "Unuse"
+  ],
+  "homepage": "https://github.com/swizzyweb/express-unuse#readme",
+  "bugs": {
+    "url": "https://github.com/swizzyweb/express-unuse/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swizzyweb/express-unuse.git"
+  },
+  "license": "Apache-2.0",
+  "author": "Jason Gallagher",
   "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "directories": {
+    "test": "test"
+  },
   "scripts": {
     "build": "tsc",
     "test": "bun --test test",
     "test:ci": "npm tun test:cov",
     "test:cov": "bun test test --coverage"
   },
-  "keywords": [
-    "SwizzyWeb",
-    "Express",
-    "Unuse"
-  ],
-  "author": "Jason Gallagher",
-  "license": "Apache-2.0",
   "dependencies": {
     "express": "^5.2.1"
   },
@@ -28,5 +38,6 @@
     "bun": "^1.3.8",
     "source-map-support": "^0.5.21",
     "typescript": "^5.9.3"
-  }
+  },
+  "module": "dist/index.js"
 }
